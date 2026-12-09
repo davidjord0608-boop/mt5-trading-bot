@@ -241,8 +241,13 @@ void ManageSymbolPositions(const string symbol, const double atr)
 //+------------------------------------------------------------------+
 int GetEntrySignal(const int index, double &atrValue)
 {
-   double fast[3], slow[3], rsi[3], atr[3];
-   MqlRates rates[3];
+   double fast[], slow[], rsi[], atr[];
+   MqlRates rates[];
+   ArrayResize(fast, 3);
+   ArrayResize(slow, 3);
+   ArrayResize(rsi, 3);
+   ArrayResize(atr, 3);
+   ArrayResize(rates, 3);
 
    ArraySetAsSeries(fast, true);
    ArraySetAsSeries(slow, true);
@@ -336,7 +341,8 @@ void ProcessAllSymbols()
    for(int i = 0; i < stateCount; ++i)
    {
       double atr = 0.0;
-      double atrBuffer[2];
+      double atrBuffer[];
+      ArrayResize(atrBuffer, 2);
       ArraySetAsSeries(atrBuffer, true);
 
       if(CopyBuffer(states[i].atrHandle, 0, 0, 2, atrBuffer) >= 2)
